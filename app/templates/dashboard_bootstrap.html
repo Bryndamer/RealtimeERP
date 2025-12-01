@@ -1,0 +1,119 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Tracker - Monitoreo de Empleados</title>
+    <link rel="stylesheet" href="{% static 'app/css/dashboard_bootstrap_style.css' %}">
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <span>📊</span> Tracker Dashboard
+            </span>
+            <span class="text-secondary" style="font-size: 0.875rem;">Sistema de Monitoreo en Tiempo Real</span>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container-fluid">
+        <h1>Monitoreo de Empleados</h1>
+
+        <!-- Estadísticas Superiores -->
+        <div class="stats-grid">
+            <div class="stats-card">
+                <div class="stats-icon">👥</div>
+                <div class="stats-label">Usuarios Activos</div>
+                <div class="stats-number">12</div>
+                <small class="text-success">+2 últimos 30 min</small>
+            </div>
+
+            <div class="stats-card">
+                <div class="stats-icon">⏸️</div>
+                <div class="stats-label">Usuarios Inactivos</div>
+                <div class="stats-number">8</div>
+                <small class="text-danger">-1 últimos 30 min</small>
+            </div>
+
+            <div class="stats-card">
+                <div class="stats-icon">⏱️</div>
+                <div class="stats-label">Tiempo Promedio de Sesión</div>
+                <div class="stats-number">4h 35m</div>
+                <small class="text-secondary">Hoy</small>
+            </div>
+
+            <div class="clock">
+                <div class="clock-time" id="clock">00:00:00</div>
+                <div class="clock-date" id="date">Cargando...</div>
+            </div>
+        </div>
+
+        <!-- Grid de Usuarios -->
+        <div class="users-grid" id="usersContainer">
+            <!-- Cards de usuarios se generarán aquí -->
+        </div>
+    </div>
+
+    <div class="modal fade" id="MensajeAgent" tabindex="-1" aria-labelledby="MensajeAgentLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="MensajeAgentLabel">Enviar Mensaje</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="frmMensaje">
+                        <input type="hidden" id="user" name="user">
+
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="Mensaje">Mensaje a Agente</label>
+                                <textarea name="Mensaje" id="Mensaje" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="onSendMessage()">Enviar Mensaje</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="GetScreenShot" tabindex="-1" aria-labelledby="GetScreenShotLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="GetScreenShotLabel">Captura de Pantalla Actual</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="screenshotDiv">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="onSendMessage()">Enviar Mensaje</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <input type="hidden" id="csrf_token" value="{{ csrf_token }}">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <!-- Script para datos de ejemplo y reloj -->
+    <script src="{% static 'app/js/main_bootstrap.js' %}"></script>
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Tracker</title>
+    <link rel="stylesheet" href="{% static 'app/css/dashboard_style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🎯 Sistema de Tracker</h1>
+            <div class="header-actions">
+                <div class="current-time" id="currentTime">00:00:00</div>
+            </div>
+        </div>
+
+        <!-- STATS SECTION -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Usuarios Activos</div>
+                <div class="stat-value" id="activeUsers">0</div>
+                <div class="stat-indicator">
+                    <div class="indicator-dot active"></div>
+                    <span class="stat-subtext">En línea ahora</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Usuarios Inactivos</div>
+                <div class="stat-value" id="inactiveUsers">3</div>
+                <div class="stat-indicator">
+                    <div class="indicator-dot inactive"></div>
+                    <span class="stat-subtext">Desconectados</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Actividad Promedio</div>
+                <div class="stat-value">87%</div>
+                <div class="stat-subtext">Última hora: 92%</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Tiempo Promedio de Sesión</div>
+                <div class="stat-value">4h 23m</div>
+                <div class="stat-subtext">Hoy</div>
+            </div>
+        </div>
+
+        <!-- USERS SECTION -->
+        <div class="users-section">
+            <h2>Empleados en Monitoreo</h2>
+            <div class="users-grid" id="userGridDiv">
+                <!-- USER CARD EXAMPLE 1 - ACTIVE -->
+                <!-- <div class="user-card">
+                    <div class="user-card-header">
+                        <div class="user-info">
+                            <div class="user-avatar">CM</div>
+                            <div class="user-details">
+                                <div class="user-name">Carlos Morales</div>
+                                <div class="user-meta">Cuenta: CMORALES001</div>
+                                <div class="user-meta">Código: EMP-2024-001</div>
+                                <div class="user-status active">
+                                    <div class="status-dot active"></div>
+                                    En línea
+                                </div>
+                            </div>
+                        </div>
+                        <div class="user-status-badge active">✓</div>
+                    </div>
+                    <div class="user-card-content">
+                        <div class="activity-section">
+                            <div class="activity-label">Proceso Actual</div>
+                            <div class="activity-detail">Microsoft Word - Redacción Informe Q4</div>
+                        </div>
+                        <div class="activity-section">
+                            <div class="activity-label">Ventana Activa</div>
+                            <div class="activity-detail secondary">Document_Final_v3.docx</div>
+                        </div>
+                        <div class="time-info">
+                            <span class="time-info-label">Tiempo conectado: 03:45:22</span>
+                            <span>Última actualización: hace 5s</span>
+                        </div>
+                    </div>
+                    <div class="user-card-actions">
+                        <button class="action-button">💬 Mensaje</button>
+                        <button class="action-button primary">📸 Captura</button>
+                        <button class="action-button danger">⚙️ Actividad</button>
+                    </div>
+                </div> -->
+
+                <!-- USER CARD EXAMPLE 3 - INACTIVE -->
+                <!-- <div class="user-card">
+                    <div class="user-card-header">
+                        <div class="user-info">
+                            <div class="user-avatar" style="background: linear-gradient(135deg, #ffa500, #ff7f50);">JG</div>
+                            <div class="user-details">
+                                <div class="user-name">Juan García</div>
+                                <div class="user-meta">Cuenta: JGARCIA003</div>
+                                <div class="user-meta">Código: EMP-2024-003</div>
+                                <div class="user-status inactive">
+                                    <div class="status-dot inactive"></div>
+                                    Inactivo
+                                </div>
+                            </div>
+                        </div>
+                        <div class="user-status-badge inactive">✕</div>
+                    </div>
+                    <div class="user-card-content">
+                        <div class="activity-section">
+                            <div class="activity-label">Último Proceso</div>
+                            <div class="activity-detail">Visual Studio Code - Desarrollo Backend</div>
+                        </div>
+                        <div class="activity-section">
+                            <div class="activity-label">Última Ventana</div>
+                            <div class="activity-detail secondary">main.ts - API Controller</div>
+                        </div>
+                        <div class="time-info">
+                            <span class="time-info-label">Desconectado hace: 45 min</span>
+                            <span>Última actividad: 14:32:10</span>
+                        </div>
+                    </div>
+                    <div class="user-card-actions">
+                        <button class="action-button">💬 Mensaje</button>
+                        <button class="action-button primary">📸 Captura</button>
+                        <button class="action-button danger">⚙️ Actividad</button>
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'app/js/main_js.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Skydesktop</title>
+</head>
+<body>
+    <h1>Actividad en tiempo real</h1>
+    <div id="activity"></div>
+
+    <script>
+        const socket = new WebSocket("ws://127.0.0.1:8000/ws/activity/");
+
+        socket.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            document.getElementById("activity").innerHTML = `
+                <p><strong>Proceso:</strong> ${data.process}</p>
+                <p><strong>Ventana:</strong> ${data.window}</p>
+                <p><strong>Hora:</strong> ${data.timestamp}</p>
+            `
+        };
+
+        socket.onopen = () => {
+            console.log("Conectado a socket");
+        }
+
+        socket.onclose = () => {
+            console.log("Websocket Cerrado");
+        }
+
+    </script>
+</body>
+</html>
