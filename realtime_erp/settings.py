@@ -113,7 +113,7 @@ DATABASES = {
         'NAME': 'SkyDesktop_db',      # Nombre de la base de datos
         'USER': 'miniadmin',            # Usuario de PostgreSQL
         'PASSWORD': 'password123',     # Contraseña del usuario
-        'HOST': 'localhost',             # Dirección del servidor (o IP)
+        'HOST': '192.168.200.20',             # Dirección del servidor (o IP)
         'PORT': '5432',                  # Puerto por defecto de PostgreSQL
     }
 }
