@@ -3,11 +3,11 @@
 {% load static %}
 
 {% block extrastyle %}
-    <link rel="stylesheet" href="{% static 'app/css/dashboard_report_admin.css' %}">
+<link rel="stylesheet" href="{% static 'app/css/dashboard_report_admin.css' %}">
 {% endblock %}
 
 {% block content %}
-    <div class="dashboard-wrapper">
+<div class="dashboard-wrapper">
 
     <div class="dashboard-main">
 
@@ -17,6 +17,35 @@
                 <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
                 <button class="btn btn-secondary">📅 Today</button>
                 <button class="btn btn-primary">Export</button>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card filter-card">
+            <div class="card-title">
+                <div class="card-title-icon">🔍</div>
+                Filters
+            </div>
+
+            <div class="filters-grid">
+                <div class="filter-input">
+                    <label for="employeeCode">Employee Code</label>
+                    <select id="employeeCode">
+                        <option value="">Select employee...</option>
+                        <option value="E001">E001 - John Doe</option>
+                        <option value="E002">E002 - Ana Cruz</option>
+                        <option value="E003">E003 - Mark Johnson</option>
+                    </select>
+                </div>
+
+                <div class="filter-input">
+                    <label for="reportDate">Date</label>
+                    <input type="date" id="reportDate">
+                </div>
+
+                <div class="filter-input">
+                    <button class="btn btn-primary filter-btn">Apply</button>
+                </div>
             </div>
         </div>
 
